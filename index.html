@@ -1,0 +1,2800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <!-- Script do MathJax no <head> -->
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+        </script>
+    <title>Nivelamento - Física Nivel 1 - Unidade 1</title>
+
+    <style>
+        /* Global styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .titulo-programa {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 50px;
+            color: #003974;
+            font-weight: lighter;
+        }
+
+        .titulo-materia {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 133px;
+            color: #003974;
+            font-weight: lighter;
+        }
+
+        .subtitulo-professor {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 59px;
+            color: #0058B4;
+            font-weight: lighter;
+        }
+
+        .titulo-unidade {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 60px;
+        }
+
+        .titulo-saiba-mais {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 70px;
+        }
+        /* Estilização de Bebas Neue FIM */
+
+
+        /* Estilização de Roboto INICIO */
+        .peso-1 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 45px;
+        }
+
+        .texto {
+            font-family: 'Roboto', sans-serif;
+            font-size: 35px;
+        }
+
+        .sub-texto {
+            font-family: 'Roboto', sans-serif;
+            font-size: 25px;
+        }
+
+        .titulo-box {
+            font-family: 'Roboto', sans-serif;
+            font-size: 32px;
+        }
+
+        .fonte {
+            font-family: 'Roboto', sans-serif;
+            font-size: 25px;
+        }
+
+        .citacao {
+            font-family: 'Roboto', sans-serif;
+            font-size: 30px;
+            font-style: italic;
+        }
+        /* Estilização de Roboto FIM */
+
+        /* Navbar styles INICIO */
+        .navbar {
+            background-color: #9F43BE;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            position: -webkit-sticky; /* Para navegadores antigos */
+            position: sticky; /* Para manter no topo durante o scroll */
+            top: 0; /* Faz com que a navbar fique no topo */
+            z-index: 10; /* Garante que o menu fique acima de outros elementos */
+            transition: background-color 0.3s ease; /* Transição suave para o efeito */
+        }
+
+        .navbar .logo img {
+            height: 50px;/* Ajuste conforme necessário */
+            width: auto;
+        }
+
+        .navbar .menu-toggle {
+            cursor: pointer;
+            font-size: 1.5em;
+            display: block;
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: none;
+            flex-direction: column;
+            background-color: #9f43be;
+            position: absolute;
+            top: 60px;
+            right: 0;
+            width: 200px;
+            height: auto;
+            border-radius: 5px;
+            z-index: 10; /* Garante que o menu esteja acima de outros elementos */
+        }
+
+        .navbar ul.show {
+            display: flex;
+        }
+
+        .navbar ul li {
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .navbar ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .navbar ul li a:hover {
+            color: #003974; /* Cor ao passar o mouse */
+        }
+        .navbar .menu-toggle i:last-child {
+            display: none; /* Esconde o ícone de fechar inicialmente */
+        }
+        
+
+         /* Navbar styles FIM */
+
+        /* Titulo styles INICIO */
+        .titulo-intro {
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .titulo-intro h1 {
+            margin: 0;
+            padding: 15px;
+        }
+        /* Titulo styles FIM */
+
+        /* Estilo da Capa do Livro INICIO*/
+        .capa-livro {
+            position: relative;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden; /* Para evitar que o pseudoelemento saia do container */
+            border-top: 3px solid #003974;
+            border-bottom: 3px solid #003974;
+        }
+
+        .capa-livro::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://res.cloudinary.com/di4ria1pf/image/upload/v1759773391/244287440_l_w7bprt.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.40; /* Controle da opacidade */
+            z-index: -1; /* Coloca o background atrás do conteúdo */
+        }
+
+        
+
+        .capa-livro .conteudo-capa {
+            text-align: center;
+            color: white;
+            padding: 20px; /* Espaço interno para o texto */
+        }
+
+        .capa-livro .titulo-materia {
+            font-size: 80px;
+            font-family: 'Bebas Neue', cursive;
+            margin: 0;
+        }
+
+        .capa-livro .subtitulo-professor {
+            font-size: 40px;
+            font-family: 'Bebas Neue', cursive;
+            margin: 10px 0 0;
+        }
+        /* Estilo da Capa do Livro FIM*/
+
+        /* Barra Superior */
+        .barra-superior {
+            background-color: #015A42; /* Cor verde escuro */
+            width: 100%;
+            padding: 15px 15px;
+            text-align: center;
+            box-sizing: border-box; /* Inclui padding e bordas no cálculo da largura */
+            overflow-x: hidden; /* Previne rolagem horizontal */
+        }
+
+        .barra-superior .titulo-barra {
+            font-family: 'Bebas Neue', cursive;
+            color: #FFF; /* Cor branca */
+            font-size: 50px;
+            font-weight: lighter;
+            margin: 0;
+        }
+
+        /* Conteúdo da Introdução */
+        .introducao {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+            overflow-x: hidden; /* Impede rolagem horizontal */
+        }
+        
+        .introducao .titulo-introducao {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 50px;
+            font-weight: lighter;
+            color: #015A42; /* Cor verde */
+            margin: 10px auto 10px auto;
+        }
+
+        .introducao .caixa-texto {
+            width: 100%;
+            background-color: #E2F4EB; /* Verde mais claro */
+            padding: 64px 0;
+        }
+                /* Conteúdo centralizado dentro da faixa */
+        .introducao .conteudo-centralizado {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Parágrafos da introdução */
+        .introducao .conteudo-centralizado p {
+            font-family: 'Roboto', sans-serif;
+            font-size: 19px;
+            line-height: 1.6;
+            text-align: justify;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        /* RESPONSIVIDADE SEÇÕES ACIMA*/
+        /* Capa do Livro - Responsividade */
+        @media (max-width: 768px) {
+            .capa-livro {
+                height: 70vh; /* Reduz a altura da capa */
+            }
+            .capa-livro::before {
+                background-position: center center; /* centraliza melhor no mobile */
+            }
+            .capa-livro .titulo-materia {
+                font-size: 40px; /* Reduz o tamanho do título */
+            }
+
+            .capa-livro .subtitulo-professor {
+                font-size: 24px; /* Reduz o tamanho do subtítulo */
+            }
+            .capa-livro .titulo-programa {
+                font-size: 18px;
+            }
+            .capa-livro .conteudo-capa {
+                padding: 15px; /* Ajusta o padding para telas menores */
+            }
+        }   
+            /* Seção Introdução - Responsividade */
+        @media (max-width: 768px) {
+            .barra-superior {
+                padding: 10px; /* Reduz o padding da barra */
+            }
+
+            .barra-superior .titulo-barra {
+                font-size: 1.6rem;
+                max-width: 800px;
+                margin: 10px 0;
+                padding: 0 30px;
+                text-align: left;
+            }
+
+            .introducao .titulo-introducao {
+                font-size: 2.8rem; /* Reduz o tamanho do título da introdução */
+                margin-top: 20px; /* Ajusta o espaçamento superior */
+            }
+
+            .introducao .caixa-texto {
+                padding: 20px; /* Reduz o padding da caixa de texto */
+                width: 100%; /* Ajusta a largura da caixa */
+            }
+
+            .introducao .caixa-texto p {
+                font-size: 1rem; /* Reduz o tamanho do texto */
+                line-height: 1.4;
+                margin-bottom: 10px; /* Ajusta a margem entre os parágrafos */
+            }
+            .introducao .conteudo-centralizado {
+                max-width: 800px;
+                margin: 10px 0;
+                padding: 0 40px;
+            }
+        }
+        /* Responsividade para o título da seção de Programa */
+        @media (max-width: 768px) {
+            .titulo-programa {
+                font-size: 50px; /* Ajuste do tamanho do título */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .titulo-programa {
+                font-size: 35px; /* Ajuste para telas muito pequenas */
+            }
+        }
+
+        /* Estilo base da seção */
+        .secao1 .conteudo-secao {
+            width: 100% !important;
+            padding: 64px 0 !important; /* padding vertical conforme solicitado */
+            box-sizing: border-box !important;
+        }
+        .secao1 .acordeon-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        .secao1 .tabs-section {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        /* Estilo base da seção */
+        .secao1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #9f43be11;
+            padding: 20px;
+        }
+        .secao1 .outer-container-alt {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+       }
+        /* Imagem de topo */
+        .secao1 .imagem-topo {
+            width: 100%;
+            height: auto;
+            max-height: 290px; /* ajuste essa altura conforme necessário */
+            object-fit: cover; /* garante que a imagem preencha sem distorcer */
+            display: block;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF;
+        }
+
+        /* Faixa verde */
+        .secao1 .faixa-verde {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .secao1 .faixa-verde .titulo-secao {
+            font-size: 25px;
+            font-family: 'Roboto', sans-serif;
+            color: #015A42; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        .secao1 .titulo-verde {
+            font-size: 20px;
+            font-family: 'Roboto', sans-serif;
+            color: #015A42; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        /* Parágrafo padrão */
+        .secao1 p {
+            font-size: 19px;
+            text-align: justify;
+            line-height: 1.6;
+            color: #333;
+            margin: 10px auto;
+            width: 90%;
+            max-width: 800px;    
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .secao1 .faixa-verde .titulo-secao {
+                font-size: 20px;
+            }
+
+            .secao1 p {
+                font-size: 1rem;
+            }
+            .secao1 .imagem-topo {
+                max-height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .secao1 .faixa-verde .titulo-secao {
+                font-size: 20px;
+            }
+
+            .secao1 p {
+                font-size: 0.95rem;
+            }
+        }
+        /* Estilo base da seção */
+        .secao2 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #fff;
+        }
+        .secao2 .conteudo-secao {
+            width: 100%;
+            padding: 64px 0;
+            box-sizing: border-box;
+        }
+        .secao2 .acordeon-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 10px auto;
+        }
+       .secao2 .outer-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+       }
+        /* Imagem de topo */
+        .secao2 .imagem-topo {
+            width: 100%;
+            height: auto;
+            max-height: 290px; /* ajuste essa altura conforme necessário */
+            object-fit: cover; /* garante que a imagem preencha sem distorcer */
+            display: block;
+            margin: 0;
+            padding: 0;
+            background-color: #FFF;
+        }
+
+        /* Faixa verde */
+        .secao2 .faixa-verde {
+            width: 100%;
+            background-color: #fff;
+            padding: 10px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .secao2 .faixa-verde .titulo-secao {
+            font-size: 25px;
+            font-family: 'Roboto', sans-serif;
+            color: #015A42; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        .secao2 .titulo-verde {
+            font-size: 20px;
+            font-family: 'Roboto', sans-serif;
+            color: #3a95a6; /* Cor verde */
+            width: 90%;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: left;
+        }
+        /* Parágrafo padrão */
+        .secao2 p {
+            font-size: 19px;
+            font-family: 'Roboto', sans-serif;
+            text-align: justify;
+            line-height: 1.6;
+            color: #333;
+            margin: 10px auto;
+            width: 90%;
+            max-width: 800px;
+                 
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .secao2 .faixa-verde .titulo-secao {
+                font-size: 30px;
+            }
+
+            .secao2 p {
+                font-size: 1rem;
+            }
+            .secao2 .imagem-topo {
+                max-height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .secao2 .faixa-verde .titulo-secao {
+                font-size: 24px;
+            }
+
+            .secao2 p {
+                font-size: 0.95rem;
+            }
+        }
+         /* Acordeon styles */
+        .acordeon-container {
+            margin-top: 20px;
+            width: 90%; /* Ajuste de largura */
+            max-width: 800px; /* Limite máximo */
+        }
+
+        .acordeon {
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .acordeon-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #3a95a6;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .acordeon-headerb {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #134969;
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .acordeon-headerc {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #9F43BE;
+            color: #FFF;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .acordeon-headerd {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #134969; /* exemplo: laranja suave */
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .acordeon-content {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; /* Remove padding para que o header toque no conteúdo */
+            border: 2px solid #3a95a6;
+            border-radius: 0 0 10px 10px; /* Apenas canto inferior arredondado */
+        }
+
+        .acordeon-contentb {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; /* Remove padding para que o header toque no conteúdo */
+            border: 2px solid #134969;
+            border-radius: 0 0 10px 10px; /* Apenas canto inferior arredondado */
+        }
+
+        .acordeon-contentc {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; /* Remove padding para que o header toque no conteúdo */
+            border: 2px solid #9F43BE;
+            border-radius: 0 0 10px 10px; /* Apenas canto inferior arredondado */
+        }
+
+        .acordeon-contentd {
+            display: none;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding-top: 0; 
+            border: 2px solid #134969; /* mesma cor da header para consistência */
+            border-radius: 0 0 10px 10px; 
+        }
+
+        .acordeon-content p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .acordeon-contentb p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .acordeon-contentc p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .acordeon-contentc h4 {
+            text-align: center;
+
+        }
+        .acordeon-contentd p {
+            margin: 20px auto;
+            font-size: 16px;
+        }
+        .tituloacordeonverde{
+            color: #015A42;
+        }
+            /* Estilo do ícone da seta */
+        .acordeon-icon {
+            font-size: 40px;
+            transition: transform 0.3s ease; /* Para rotação suave */
+        }
+            
+            /* Rotação da seta para cima */
+        .acordeon-header.active .acordeon-icon {
+            transform: rotate(180deg); /* Gira a seta para cima */
+        }
+        /* Rotação da seta para cima */
+        .acordeon-headerb.active .acordeon-icon {
+            transform: rotate(180deg); /* Gira a seta para cima */
+        }
+        /* Rotação da seta para cima */
+        .acordeon-headerc.active .acordeon-icon {
+            transform: rotate(180deg); /* Gira a seta para cima */
+        }
+                /* Ícone giratório */
+        .acordeon-headerd.active .acordeon-icon {
+            transform: rotate(180deg);
+        }
+        /* Responsividade para telas menores */
+        @media (max-width: 768px) {
+            .acordeon-header {
+                font-size: 20px; /* Reduzir tamanho do texto */
+                padding: 12px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 30px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-content {
+                font-size: 14px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 10px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-content p {
+                margin: 15px; /* Ajustar margem para menor espaçamento */
+            }
+            .acordeon-headerb {
+                font-size: 20px; /* Reduzir tamanho do texto */
+                padding: 12px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 30px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentb {
+                font-size: 14px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 10px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentb p {
+                margin: 15px; /* Ajustar margem para menor espaçamento */
+            }
+
+            .acordeon-headerc {
+                font-size: 20px; /* Reduzir tamanho do texto */
+                padding: 12px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 30px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentc {
+                font-size: 14px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 10px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentc p {
+                margin: 15px; /* Ajustar margem para menor espaçamento */
+            }
+            .acordeon-headerd {
+                font-size: 20px;
+                padding: 12px;
+            }
+
+            .acordeon-contentd {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .acordeon-contentd p {
+                margin: 15px;
+            }
+        }
+        /* Responsividade para telas menores ainda (480px) */
+        @media (max-width: 480px) {
+            .acordeon-header {
+                font-size: 16px; /* Reduz ainda mais o tamanho do texto */
+                padding: 10px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 25px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-content {
+                font-size: 13px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 8px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-content p {
+                margin: 10px; /* Ajustar margem para menor espaçamento */
+                font-size: 19px;
+            }
+            .acordeon-headerb {
+                font-size: 16px; /* Reduz ainda mais o tamanho do texto */
+                padding: 10px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 25px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentb {
+                font-size: 13px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 8px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentb p {
+                margin: 10px; /* Ajustar margem para menor espaçamento */
+                font-size: 19px;
+            }
+
+            .acordeon-headerc {
+                font-size: 14px; /* Reduz ainda mais o tamanho do texto */
+                padding: 10px; /* Ajustar espaçamento */
+            }
+
+            .acordeon-icon {
+                font-size: 25px; /* Reduzir tamanho do ícone */
+            }
+
+            .acordeon-contentc {
+                font-size: 13px; /* Reduzir tamanho do texto do conteúdo */
+                padding: 8px; /* Reduzir espaçamento interno */
+            }
+
+            .acordeon-contentc p {
+                margin: 10px; /* Ajustar margem para menor espaçamento */
+                font-size: 19px;
+            }
+            .acordeon-headerd {
+                font-size: 16px;
+                padding: 10px;
+            }
+
+            .acordeon-contentd {
+                font-size: 13px;
+                padding: 8px;
+            }
+
+            .acordeon-contentd p {
+                margin: 10px;
+                font-size: 19px;
+            }
+        }
+            /* Acordeon styles FIM */
+
+                /* Título centralizado fora do container */
+        .titulo-figura-central {
+            font-family: 'Roboto', sans-serif;
+            font-size: 18px;
+            color: #333;
+            text-align: center;
+            font-weight: normal;
+            margin: 20px auto 15px auto;
+        }
+
+        .titulo-figura-central .figura {
+            color: #015A42; /* verde padrão */
+        }
+
+        .titulo-figura-central .figura::after {
+            content: " ";
+            white-space: pre;
+        }
+
+        /* Bloco de figura simples (sem borda e sem fundo) */
+        .bloco-figura-simples {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 0;
+            background: none;
+            border: none;
+            text-align: center;
+        }
+
+        /* Imagem centralizada */
+        .bloco-figura-simples .figura-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .bloco-figura-simples .figura-container img {
+            max-width: 75%;
+            height: auto;
+            display: block;
+        }
+
+        /* Fonte abaixo da imagem */
+        .bloco-figura-simples .fonte-imagem {
+            font-size: 12px;
+            color: #555;
+            text-align: center;
+            margin: 5px auto 12px auto;
+            max-width: 90%;
+        }
+
+        /* Descrição mais larga */
+        .bloco-figura-simples .descricao-figura-larga {
+            font-size: 14px;
+            color: #333;
+            text-align: justify;
+            line-height: 1.5;
+            max-width: 95%;
+            margin: 0 auto;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .titulo-figura-central {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+            .bloco-figura-simples .descricao-figura-larga {
+                font-size: 13px;
+                max-width: 100%;
+            }
+        }
+
+        .slider-texto-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            margin: 20px auto;
+            border: 2px solid #3a95a6;
+            padding: 20px 30px;
+            box-sizing: border-box;
+            overflow: hidden;
+            background-color: #FFF;
+            border-radius: 8px;
+        }
+        .slider-texto-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .slide-texto {
+            display: none;
+            flex-shrink: 0;
+            width: 100%;
+            text-align: center;
+            word-break: keep-all;
+            white-space: normal;
+            
+        }
+
+        .slide-texto.ativo {
+            display: block;
+        }
+
+        .titulo-texto {
+            color: #b9e5a9;
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-family: 'Roboto', sans-serif;
+            width: 100%;
+        }
+
+        .conteudo-texto {
+            font-size: 16px !important;
+            color: #333 !important;
+            font-family: 'Roboto', sans-serif !important;
+            width: 100%;
+            margin: 0 auto;
+            word-break: normal;
+            white-space: normal;
+            text-align: left !important;
+        }
+        .titulo-texto,
+        .conteudo-texto {
+            word-break: break-word;
+            white-space: normal;
+        }
+        .seta-texto {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: transparent;
+            border: none;
+            font-size: 30px;
+            color: #3a95a6;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 10;
+        }
+
+        .seta-texto.esquerda {
+            left: 0;
+        }
+
+        .seta-texto.direita {
+            right: 0;
+        }
+
+    @media (max-width: 768px) {
+        .titulo-texto {
+            font-size: 20px;
+        }
+
+        .conteudo-texto {
+            font-size: 18px;
+        }
+
+        .seta-texto {
+            font-size: 24px;
+        }
+    }
+        .slider-texto-indicadores {
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .dot-texto {
+            height: 12px;
+            width: 12px;
+            margin: 0 6px;
+            background-color: #ccc;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dot-texto.ativo {
+            background-color: #3a95a6;
+        }
+        /* ------------------- */
+        /* TEMAS DE COR        */
+        /* ------------------- */
+
+        /* Tema verde */
+        .tema-verde {
+            border-color: #92d678;
+        }
+        .tema-verdeborda {
+            border-color: #015A42 !important;
+        }
+        .tema-verde .seta-texto {
+            color: #92d678;
+        }
+        .tema-verde .dot-texto.ativo {
+            background-color: #92d678;
+        }
+
+        /* Tema roxo */
+        .tema-roxo {
+            border-color: #134969;
+        }
+        .tema-roxo .seta-texto {
+            color: #134969;
+        }
+        .tema-roxo .dot-texto.ativo {
+            background-color: #134969;
+        }
+
+        /* Tema roxo */
+        .tema-green {
+            border-color: #015A42;
+        }
+        .tema-green .seta-texto {
+            color: #015A42;
+        }
+        .tema-green .dot-texto.ativo {
+            background-color: #015A42;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .seta-texto { font-size: 24px; }
+            .conteudo-texto { font-size: 18px; }
+        }
+             /* === Bloco de Figura (sem slider) === */
+        .bloco-figura {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 2px solid #9F43BE;
+            background-color: #fff;
+            border-radius: 10px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+                /* Apenas para o bloco da Figura 20 */
+        .bloco-figura.figura-20 {
+            border: 2px solid #015A42;
+        }
+        /* Título */
+        .bloco-figura .titulo-figura {
+            font-family: 'Roboto', sans-serif;
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: normal; /* remove o negrito */
+            font-style: normal;  /* caso também queira evitar itálico */
+        }
+        .bloco-figura .figura::after {
+            content: " "; /* espaço */
+            white-space: pre; /* garante que o espaço seja preservado */
+        }
+        .bloco-figura .titulo-figura .figura {
+            color: #015A42; /* verde padrão */
+        }
+
+        /* Imagem centralizada */
+        .bloco-figura .figura-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .bloco-figura .figura-container img {
+            max-width: 90%;
+            height: auto;
+        }
+
+        /* Fonte */
+        .bloco-figura .fonte-imagem {
+            font-size: 12px;
+            color: #555;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Descrição */
+        .bloco-figura .descricao-figura {
+            font-size: 14px;
+            color: #333;
+            text-align: justify;
+            line-height: 1.5;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .bloco-figura {
+                padding: 15px;
+            }
+            .bloco-figura .titulo-figura {
+                font-size: 18px;
+            }
+            .bloco-figura .descricao-figura {
+                font-size: 13px;
+            }
+        }
+        /* === Bloco Horizontal === */
+        .bloco-figura-horizontal {
+            width: 90%;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 2px solid #9F43BE;
+            background-color: #fff;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Título */
+        .bloco-figura-horizontal .titulo-figura {
+            font-family: 'Roboto', sans-serif;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: left;
+            font-weight: normal; /* remove o negrito */
+            font-style: normal;  /* caso também queira evitar itálico */
+        }
+        .bloco-figura-horizontal .figura::after {
+            content: " "; /* espaço */
+            white-space: pre; /* garante que o espaço seja preservado */
+        }
+        .bloco-figura-horizontal .titulo-figura .figura {
+            color: #015A42; /* verde padrão */
+        }
+
+        /* Layout horizontal */
+        .conteudo-horizontal {
+            display: flex;
+            align-items: center; /* centraliza verticalmente imagem e texto */
+            justify-content: center;
+            flex-wrap: wrap; /* quebra em telas menores */
+        }
+
+        /* Imagem */
+        .lado-imagem {
+            flex: 1 1 41%;
+            text-align: center !important;
+        }
+
+        .lado-imagem img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-bottom: 8px;
+        }
+
+        /* Fonte abaixo da imagem */
+        .lado-imagem .fonte-imagem {
+            font-size: 10px !important;
+            color: #555;
+            text-align: justify !important;
+            margin-left: 5px;
+        }
+
+        /* Texto */
+        .lado-texto {
+            flex: 1 1 55%;
+        }
+
+        .lado-texto .paragrafo-figura {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.5;
+        }
+
+        .lado-texto .descricao-figura {
+            font-size: 14px;
+            color: #333;
+            text-align: justify;
+            line-height: 1.5;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .conteudo-horizontal {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .lado-imagem, .lado-texto {
+                flex: 1 1 100%;
+                text-align: center;
+            }
+
+            .lado-imagem .fonte-imagem {
+                text-align: center;
+                margin-left: 0;
+            }
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: grab;
+            overflow: hidden;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* garante que se ajuste à tela inicialmente */
+            transition: transform 0.2s ease;
+            transform-origin: center center;
+        }
+        .lightbox-hint {
+            position: absolute;
+            bottom: 20px;
+            color: #fff;
+            font-size: 14px;
+            opacity: 0.8;
+            font-family: sans-serif;
+            text-align: center;
+            animation: fadeOut 4s forwards; /* some sozinho */
+        }
+        .zoomable {
+            cursor: zoom-in; /* ícone de lupa ao passar o mouse */
+            transition: transform 0.2s ease;
+        }
+
+        .zoomable:hover {
+            transform: scale(1.02); /* leve efeito de destaque no hover */
+        }
+        @keyframes fadeOut {
+            0% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+                /* Animação suave */
+                @keyframes zoomIn {
+                    from { transform: scale(0.7); opacity: 0; }
+                    to { transform: scale(1); opacity: 1; }
+                }
+
+
+        .play-icon {
+            display: flex; /* Flexbox para centralizar o conteúdo */
+            justify-content: center;
+            align-items: center;
+            background-color: #015A42; /* Fundo verde */
+            color: #FFF; /* Ícone branco */
+            width: 90px; /* Largura do botão */
+            height: 55px; /* Altura do botão */
+            border-radius: 13px;
+            font-size: 40px; /* Tamanho do ícone */
+            cursor: pointer; /* Cursor de clique */
+            transition: transform 0.3s ease; /* Efeito de transição */
+        }
+
+        .play-icon:hover {
+            transform: scale(1.1); /* Aumenta levemente no hover */
+        }
+                /* Responsividade - Ajuste para telas menores */
+        @media (max-width: 768px) {
+            .play-icon {
+                width: 60px; /* Diminui a largura */
+                height: 40px; /* Diminui a altura */
+                font-size: 25px; /* Diminui o tamanho do ícone */
+            }
+        }
+        /* Modal - Oculto por padrão */
+        .video-modal {
+            display: none; /* Inicialmente o modal está oculto */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8); /* Fundo escuro transparente */
+            z-index: 1000; /* Garantir que o modal fique acima de outros conteúdos */
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Conteúdo do modal (onde ficará o vídeo) */
+        .video-content {
+            position: relative;
+            background-color: #015A42;
+            border-radius: 10px;
+            padding: 20px;
+        }
+         
+        /* Responsividade - Ajustes para dispositivos móveis */
+        @media (max-width: 768px) {
+            .video-content {
+                max-width: 100%; /* Maximize a largura do modal no mobile */
+                padding: 10px;
+            }
+
+            .video-content iframe {
+                width: 100%; /* O iframe ocupará toda a largura disponível */
+                height: 56.25vw; /* Isso mantém a proporção de 16:9 */
+                max-height: 80vh; /* Evita que o vídeo ultrapasse a tela */
+                border-radius: 10px;
+            }
+        }
+
+        /* Botão de fechar */
+        .close-btn {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 40px;
+            color: #FFF;
+            cursor: pointer;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .close-btn:hover {
+            transform: scale(1.2); /* Aumenta levemente no hover */
+            color: #FF0000; /* Muda a cor para vermelho no hover */
+        }
+                /* Container */
+        .video-play-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        /* Botão circular */
+        .video-play-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(145deg, #017A5A, #015A42); /* Gradiente verde */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            color: #FFF;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            font-size: 55px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        /* Efeito pulsante */
+        .video-play-btn::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid rgba(1,90,66,0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            70% { transform: scale(1.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        .video-play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Texto abaixo */
+        .video-play-text {
+            margin-top: 10px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 16px;
+            color: #015A42;
+            font-weight: 600;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .video-play-btn {
+                width: 70px;
+                height: 70px;
+                font-size: 35px;
+            }
+
+            .video-play-btn::after {
+                width: 85px;
+                height: 85px;
+            }
+
+            .video-play-text {
+                font-size: 14px;
+            }
+        }
+
+        .quadro-problema {
+            max-width: 800px;
+            margin: 20px auto;
+            border: 2px solid #015A42;
+            border-radius: 8px;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .quadro-problema .topo {
+            background-color: #ffffff;
+            padding: 20px;
+        }
+
+        .quadro-problema .resolucao {
+            background-color: #E2F4EB;
+            padding: 20px;
+        }
+
+        .quadro-problema h3 {
+            margin-top: 0;
+            color: #015A42;
+        }
+
+        .quadro-problema p {
+            line-height: 1.5;
+        }
+
+        .quadro-problema code {
+            background-color: #d9f0e1;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .download-section {
+                padding: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 15px;
+            }
+            .download-btn {
+                background-color: #9F43BE;
+                color: white;
+                text-decoration: none;
+                font-size: 16px;
+                padding: 10px 15px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                transition: all 0.3s ease;
+                font-weight: bold;
+                margin-top: 80px;
+            }
+
+            .download-btn i {
+                font-size: 18px;
+            }
+
+            .download-btn:hover {
+                background-color: #7D3598;
+            }
+        /* ===== Seções de Conclusão e Referências ===== */
+.conclusao, .referencias {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.conclusao {
+    background-color: #E2F4EB; /* fundo suave */
+}
+
+.referencias {
+    background-color: #FFF;
+    border-top: 3px solid #015A42;
+    border-bottom: 3px solid #015A42;
+}
+
+/* Títulos */
+.titulo-conclusao, .titulo-referencias {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 50px;
+    font-weight: lighter;
+    color: #015A42;
+    margin: 10px auto 20px auto;
+    text-align: left; /* garante centralização em desktop */
+}
+
+/* Caixas de texto */
+.conclusao .caixa-texto, 
+.referencias .caixa-texto {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Parágrafos */
+.conclusao .caixa-texto p,
+.referencias .caixa-texto p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+    text-align: justify;
+    margin-bottom: 15px;
+}
+
+/* Cores de texto diferentes */
+.conclusao .caixa-texto p {
+    color: #333;
+}
+.referencias .caixa-texto p {
+    color: #000;
+}
+
+/* Links em referências */
+.referencias .caixa-texto a {
+    word-break: break-all;
+    color: #015A42;
+    text-decoration: underline;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .titulo-conclusao, .titulo-referencias {
+        font-size: 2rem;
+    }
+    .conclusao .caixa-texto p,
+    .referencias .caixa-texto p {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+    .conclusao .caixa-texto, 
+    .referencias .caixa-texto {
+        max-width: 95%;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .titulo-conclusao, .titulo-referencias {
+        font-size: 1.8rem;
+    }
+    .conclusao .caixa-texto, 
+    .referencias .caixa-texto {
+        max-width: 100%;
+        padding: 10px;
+    }
+}
+
+        /* Estilização do rodapé */
+        .footer {
+            border-top: 3px solid #015A42; /* Borda superior */
+            background-color: #FFFFFF; /* Fundo branco */
+            text-align: center; /* Centralizar texto */
+            padding: 15px 0; /* Espaçamento interno */
+            box-sizing: border-box; /* Inclui padding nas dimensões */
+        }
+
+        .footer p {
+            font-family: 'Roboto', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            color: #015A42; /* Cor do texto */
+            margin: 0; /* Remove espaçamento externo */
+        }
+        /* Texto descritivo */
+        .footer .fonte-menor {
+            font-family: 'Roboto', sans-serif;
+            font-size: 13px;
+            color: #555; /* Cor neutra */
+            line-height: 1.5; /* Espaçamento entre linhas */
+            display: block; /* Garante quebra para nova linha */
+            margin-top: 10px; /* Espaço entre o texto e o divisor */
+        }
+                /* Divisor */
+        .footer-divider {
+            border: none; /* Remove borda padrão */
+            height: 1px; /* Altura da linha */
+            background-color: #015A42; /* Cor da linha */
+            margin: 10px auto; /* Espaçamento vertical */
+            width: 80%; /* Define a largura do divisor */
+            opacity: 0.5; /* Reduz opacidade para suavizar */
+        }
+                /* Ajustes do rodapé para mobile */
+        @media (max-width: 480px) {
+            .footer p {
+                font-size: 15px; /* Ajusta o tamanho da fonte */
+            }
+            .footer .fonte-menor {
+                font-size: 12px; /* Reduz tamanho da fonte */
+                line-height: 1.4; /* Ajusta o espaçamento */
+            }
+            .footer-divider {
+                width: 100%; /* Ajusta largura do divisor no mobile */
+            }
+        }
+        .logo-final {
+            background-color: #b9e5a92c;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 3px solid #015A42;
+        }
+
+        .logo-final img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+        }
+        /* Nova seção com os títulos ocupando a tela inteira */
+        .ficha-titulos {
+            background-color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .ficha-titulos h2,
+        .ficha-titulos h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-weight: lighter;
+            font-size: 40px;
+            color: #0058B4;
+            margin: 10px 0;
+        }
+
+        /* Mantemos a ficha técnica como estava */
+        .ficha-tecnica {
+            background-color: #FFF;
+            padding: 60px 20px;
+            text-align: center;
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+        }
+
+        .ficha-tecnica p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 15px auto;
+            max-width: 700px;
+        }
+
+        .ficha-tecnica strong {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .paragraforeduzido {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">
+            <img src="https://drive.google.com/thumbnail?id=1iZTd5_tOqqVTFtrgbqdKazN1J1Yk-PuE" alt="Logo">
+        </div>
+        <div class="menu-toggle">
+            <i class="bx bx-menu"></i>
+            <i class="bx bx-x" style="display: none;"></i> <!-- Ícone de fechar menu -->
+        </div>
+        <ul>
+            <li><a href="#introducao">Introdução</a></li>
+            <li><a href="#secao1">Tópico 1</a></li>
+            <li><a href="#secao2">Tópico 2</a></li>
+            <li><a href="#secao3">Tópico 3</a></li>
+            <li><a href="#secao4">Tópico 4</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#conclusao">Conclusão</a></li>
+            <li><a href="#referencias">Refs Bibliográficas</a></li>
+        </ul>
+    </div>
+    
+    
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    
+    <!-- Capa do Livro -->
+    <section id="capa-livro" class="capa-livro">
+        <div class="borda superior"></div>
+        <div class="conteudo-capa">
+            <h1 class="titulo-programa">PROGRAMA DE ATUALIZAÇÃO em fundamentos da</h1>
+            <h1 class="titulo-materia">Física - NÍVEL 1</h1>
+            <h2 class="subtitulo-professor">Profª Monica Tais Siqueira D'Amelio Felippe</h2>
+            <h2 class="subtitulo-professor">Prof. Murillo Preto Cardoso Junior</h2>
+        </div>
+        <div class="borda inferior"></div>
+    </section>
+    
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    <section id="titulo" class="titulo-intro">
+        <h1 class="titulo-programa"></h1>
+    </section>
+    <!-- ESPAÇAMENTO -->
+    
+    
+    <!-- Seção Introdução -->
+    <section id="introducao" class="introducao">
+        <!-- Barra Superior -->
+        <div class="barra-superior">
+            <h1 class="titulo-barra">UNIDADE 1 | GRANDEZAS FÍSICAS E SISTEMA DE UNIDADES - SISTEMA INTERNACIONAL</h1>
+        </div>
+    
+        <!-- Conteúdo -->
+        <div class="caixa-texto">
+            <div class="conteudo-centralizado">
+                <h1 class="titulo-introducao">INTRODUÇÃO</h1>
+                <p>Olá, estudante!</p>
+                <p>
+                    Nesta Unidade serão abordados os conceitos de Grandezas Físicas e suas tipificações quanto a escalares
+                    ou vetoriais. E, para isso, vamos iniciar conceituando o que é a Física como ciência e o que são Grandezas
+                    Físicas, assim como a padronização de unidades de medida no Sistema Internacional.
+                </p>
+                <p>
+                    A palavra <strong>física</strong> tem sua origem no termo grego physiké, que significa "natureza". Mas, normalmente,
+                    quando falamos em Física nos referimos a uma ciência (conhecimento). Podemos dizer que a Física é a
+                    ciência que estuda os fenômenos naturais. Ou seja, a Física tem como objetivo desvendar a natureza e
+                    compreender os fenômenos naturais.
+                </p>
+                <p>
+                    Ao longo desta jornada, você vai perceber como essa ciência está presente no nosso cotidiano, desde
+                    o movimento dos corpos até os sistemas que utilizamos para medir e entender melhor o mundo. Vamos
+                    explorar os conceitos fundamentais e descobrir por que as grandezas físicas e as unidades padronizadas
+                    são tão importantes para a comunicação e análise científica.
+                </p>
+                <p>
+                    Vamos iniciar nossos estudos?
+                </p>
+            </div>
+        </div>
+    </section>
+    <section class="secao1" id="secao1">
+
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                1. RAMOS DA FÍSICA
+            </h1>
+        </div>
+        <p>
+            Em decorrência do desenvolvimento científico e o avanço nos estudos dos fenômenos naturais, surgiram
+            ramos do estudo da natureza, cada qual observando e descrevendo aspectos e propriedades semelhantes
+            dos fenômenos naturais (Alonso, 2015). Para explorar melhor esses campos, clique nos títulos a seguir e
+            descubra o que cada ramo que a Física estuda.
+        </p>
+        <br>
+        <!-- Acordeons -->
+        <div class="acordeon-container">
+            <!-- Primeiro acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    MECÂNICA
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Trata dos fenômenos relacionados com o <strong>movimento</strong> dos corpos.
+                    </p>
+                </div>
+            </div>
+        
+            <!-- Segundo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    CALOR
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        São estudados fenômenos <strong>térmicos</strong>, como variação de temperatura e
+                        energia térmicas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Segundo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    MOVIMENTO ONDULATÓRIO
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Destinado ao estudo das propriedades das <strong>ondas</strong> que se propagam em
+                        um meio material, como as ondas sonoras ou as ondas formadas na su
+                        perfície de um líquido.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Segundo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    ÓPTICA
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Ramo destinado ao estudo do comportamento e propriedades da <strong>luz</strong>,
+                        como reflexão e refração.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Segundo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    ELETRICIDADE
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Tem como foco os fenômenos <strong>elétricos e magnéticos</strong>. Ou seja, estuda
+                        a atração e repulsão de corpos eletrizados, circuitos elétricos, proprieda
+                        des de um ímã etc.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Segundo acordeon -->
+            <div class="acordeon">
+                <div class="acordeon-headerc">
+                    FÍSICA MODERNA
+                    <i class="bx bx-chevron-down acordeon-icon"></i>
+                </div>
+                <div class="acordeon-contentc">
+                    <p>
+                        Destinada ao estudo da Física referente às descobertas no século XX,
+                        como a <strong>mecânica de partículas</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <br>
+    </section>
+    <section class="secao2" id="secao2">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                2. GRANDEZAS FÍSICAS
+            </h1>
+        </div>
+
+        <p>
+            Tendo em vista a Física como a ciência que estuda os fenômenos naturais e seus diversos ramos de atuação,
+            é de se esperar que tomemos parâmetros a serem descritos e/ou observáveis em um certo fenômeno da
+            natureza. Ou seja, quais mensurações serão realizadas para descrever o evento estudado (Halliday, 2005).
+        </p>
+
+        <p>
+            Esses parâmetros são chamados de <strong>Grandezas Físicas</strong> e servem para descrever qualitativa ou
+            quantitativamente as relações entre as propriedades observadas durante a análise de um fenômeno físico
+            (Anjos, s.d.).
+        </p>
+
+        <p>
+            Por exemplo, considere a esfera da Figura 1. Em um estudo físico dessa esfera, poderíamos utilizar
+            algumas grandezas para descrevê-la, como:
+        </p>
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Figura 1</strong>.</span> Exemplo de uma esfera</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1759773389/Fig1_oizp83.png"
+                    alt="Estrutura de uma célula vegetal observada ao microscópio">
+            </div>
+        
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: tomozina / 123RF.</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da imagem:</strong>
+                A imagem apresenta, à esquerda, uma esfera lisa de cor laranja, com efeito de sombra projetada
+                sobre um fundo cinza. À direita, estão listadas suas propriedades físicas e geométricas: massa de quinhentos gramas,
+                raio de cinco centímetros, diâmetro de dez centímetros, volume de quinhentos terços de pi centímetros cúbicos, área de
+                superfície de cem vezes pi centímetros quadrados, densidade de zero vírgula novecentos e cinquenta e cinco gramas por
+                centímetro cúbico, peso de três Newtons e cor laranja. 
+            </p>
+        </section>
+        <br>
+        <p>
+            Esses parâmetros, denominados Grandezas, descrevem a esfera, algumas de suas relações e propriedades
+            físicas. Por meio destas, podemos tentar compreender fenômenos relacionados a um dos ramos da Física,
+            seja um fenômeno mecânico, térmico ou elétrico.
+        </p>
+        <p>
+            Na Física, podemos classificar as <strong>Grandezas</strong> como <strong>grandezas escalares</strong> ou <strong>grandezas vetoriais</strong>.
+        </p>  
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                2.1. GRANDEZAS ESCALARES
+            </h1>
+        </div>
+        <p>
+            São Grandezas Físicas que podem ser compreendidas apenas com um <strong>valor numérico</strong> e uma <strong>unidade
+            de medida</strong> (escala). Como é o caso da <strong>massa de um corpo</strong>, a <strong>temperatura</strong>, o <strong>tempo</strong> e o <strong>comprimento</strong>
+            (Junior (a), s.d.).
+        </p>
+        <p>
+            Considere a temperatura de 20 °C. Apenas com o valor e sua unidade, somos capazes de entender o que
+            significa e qual a sensação térmica dessa temperatura.
+        </p>
+        <div class="faixa-verde">
+            <h1 class="titulo-secao" style="font-size: 22px !important;">
+                2.2. GRANDEZAS VETORIAIS
+            </h1>
+        </div>
+        <p>
+            Para a caracterização de uma grandeza vetorial são necessárias três informações: o valor numérico
+            (módulo ou intensidade), a direção e o sentido. Como exemplo, temos a força que atua sobre um corpo,
+            a velocidade e a aceleração (Anjos, 2015).
+        </p>
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Figura 2</strong>.</span> Representação de forças em uma viga</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1759773389/Fig2_ba7r5z.png"
+                    alt="Estrutura de uma célula vegetal observada ao microscópio">
+            </div>
+        
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Elaborada pelo autor, 2019.</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da imagem:</strong>
+                A imagem apresenta um esquema de uma viga retangular com três forças aplicadas. À es
+                querda, há uma força horizontal direcionada para a direita, identificada como F1 igual a um quilonewton. Na parte
+                superior direita da viga, há uma força vertical apontando para baixo, indicada como F2 também igual a um quilo
+                newton. No centro da viga, marcado como centro de massa, há uma força vertical para baixo representando o peso,
+                com intensidade de dois mil newtons.
+            </p>
+        </section>
+        <br>
+        <!-- Parágrafo com vetores -->
+        <p class="texto-figura">
+            A Figura 2 representa três forças que atuam sobre uma viga,
+            \( \vec{F_1} \), \( \vec{F_2} \) e \( \vec{P} \); note que a cada força é associada
+            um vetor (seta) que indica a direção e o sentido em que a força está sendo aplicada
+            e representa como ela atua sobre a viga. <br><br>Podemos definir então que
+            <strong>(clique nas setas para ler)</strong>:
+        </p>
+
+        <br>
+        <section class="slider-texto-container tema-green" data-slider-id="2">
+            <!-- conteúdo do slider 2 -->
+            <div class="slider-texto-wrapper">
+                <div class="slide-texto ativo">
+                    <p class="conteudo-texto">
+                        \( \vec{F_1} \) apresenta módulo (valor numérico) de
+                        \( 1\,kN = 1000\,N \) e atua horizontalmente com sentido para a direita;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        \( \vec{F_2} \) apresenta módulo de
+                        \( 1\,kN = 1000\,N \) e atua verticalmente com sentido para baixo;
+                    </p>
+                </div>
+                <div class="slide-texto">
+                    <p class="conteudo-texto">
+                        \( \vec{P} \) é a força peso; apresenta módulo de
+                        \( 2000\,N = 2\,kN \) e atua verticalmente com sentido para baixo;
+                    </p>
+                </div>
+            </div>
+        
+            <button class="seta-texto esquerda" onclick="mudarSlideTexto(this, -1)">&#10094;</button>
+            <button class="seta-texto direita" onclick="mudarSlideTexto(this, 1)">&#10095;</button>
+        
+            <div class="slider-texto-indicadores">
+            </div>
+        </section>
+        <br>
+        <p>
+            Através da mensuração dessas forças com relação ao seu módulo, direção e sentido, podemos estudar o
+            comportamento da viga quanto à tensão, deformação, translação, rotação etc (Junior (a), s.d.). A Tabela
+            1 mostra algumas das Grandezas Físicas e sua classificação como escalares ou vetoriais.
+        </p>
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Tabela 1</strong>.</span> Grandezas Físicas, o que medem e sua classificação quanto a escalar ou vetorial.</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1759773389/tabela_1_xiesrs.png"
+                    alt="">
+            </div>
+        
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Adaptado de Halliday, (2005)</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da tabela:</strong>
+                A tabela organiza essas informações em três colunas: a primeira identifica a grandeza, a segunda descreve
+                o que ela mensura e a terceira indica sua classificação física quanto à natureza escalar ou vetorial. As grandezas
+                massa,
+                comprimento, tempo, área, volume, energia, pressão, densidade e corrente elétrica são classificadas como escalares, pois
+                não
+                dependem de direção ou sentido para serem caracterizadas. Já as grandezas força, aceleração, velocidade, deslocamento,
+                campo elétrico e campo magnético são classificadas como vetoriais, pois exigem direção e sentido para sua completa
+                descrição.
+            </p>
+        </section>
+        <br>
+    </section>
+    <section class="secao1" id="secao3">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                3. SISTEMA INTERNACIONAL DE UNIDADES
+            </h1>
+        </div>
+        <p>
+            Como vimos até o momento, os parâmetros observados e mensurados em um fenômeno físico são
+            chamados de <strong>Grandezas Físicas</strong> e classificados em escalares ou vetoriais. Entretanto, ambos os tipos de
+            grandezas possuem um valor numérico que quantifica a grandeza e uma <strong>unidade</strong> (escala) para mensurar
+            a Grandeza Física.
+        </p>
+        <p>
+            A <strong>unidade de medida</strong> de uma Grandeza Física é uma <strong>escala</strong> utilizada para comparar certa medida com
+            uma medida já conhecida (Helerbrock, s.d.).
+        </p>
+        <p>
+            Tomemos, como exemplo, a medição do comprimento e da largura de uma mesa retangular. Para realizar esta
+            medição poderíamos adotar como escala de comparação o comprimento da palma da mão (compreendida pela
+            maior distância entre a extremidade do dedo mínimo e a extremidade do dedo polegar), polegadas (in) ou pés
+            (ft). Assim, cada medição seria apresentada em uma unidade diferente e não seria possível compará-las. Com
+            o objetivo de padronizar as medidas indicadas, independentemente do local do mundo onde serão utilizadas,
+            foi desenvolvido, em 1960, o <strong>Sistema Internacional de Unidades</strong> (Sigla SI) com o intuito de convencionar
+            um sistema de escalas padrão para as <strong>grandezas físicas fundamentais</strong>, e desta forma garantir que toda a
+            comunidade científica e acadêmica utilize as mesmas escalas de comparação (Helerbrock, s.d.).
+        </p>
+        <p>
+            A Tabela 2 apresenta as grandezas físicas fundamentais e as suas unidades convencionadas no SI, assim
+            como múltiplos e submúltiplos da unidade
+        </p>
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Tabela 2</strong>.</span> Grandezas físicas fundamentais e unidades (SI)</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1759773389/tabela_2_rtt4si.png"
+                    alt="">
+            </div>
+        
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Junior (a), s.d.</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da tabela:</strong>
+                A tabela apresenta as principais grandezas físicas fundamentais do Sistema Internacional de Unidades (SI) em cinco
+                colunas: grandeza, unidade no SI, símbolo, múltiplos da unidade e submúltiplos da unidade. Para a grandeza distância, a
+                unidade é o metro,
+                com múltiplos como decâmetro, hectômetro e quilômetro, e submúltiplos como decímetro, centímetro e milímetro. Para a
+                massa, a unidade é o
+                quilograma, com a tonelada como múltiplo, e o grama, decigrama, centigrama e miligrama como submúltiplos. A temperatura
+                tem como unidade
+                o Kelvin, sem múltiplos ou submúltiplos listados. O tempo é medido em segundos, com múltiplos como minutos e horas, e
+                submúltiplos como
+                décimos, centésimos e milésimos de segundo. A quantidade de substância é medida em mol, a corrente elétrica em Ampére e
+                a intensidade
+                luminosa em candela, todas sem variações indicadas de múltiplos ou submúltiplos.
+            </p>
+        </section>
+        <br>
+        <p>
+            A partir das unidades das grandezas físicas fundamentais, podemos obter as unidades das <strong>grandezas
+            físicas derivadas</strong>. As grandezas físicas derivadas são aquelas obtidas através da relação com as grandezas
+            físicas fundamentais (Halliday, 2005).
+        </p>
+        <p>
+            Um exemplo é a área, a qual é definida como a multiplicação de dois comprimentos, então sua grandeza
+            representa também essa multiplicação.
+        </p>
+        <!-- Fórmulas centralizadas -->
+        <div style="text-align: center; font-size: 18px; margin-top: 20px;">
+            \[
+            A = L \cdot L
+            \]
+           
+            \[
+            [A] = m \cdot m = m^{2}
+            \]
+        </div>
+        <p>
+            Vejamos algumas unidades de grandezas físicas derivadas descritas na Tabela 3.
+        </p>
+
+        <br>
+        <!-- Título fora do container -->
+        <h3 class="titulo-figura-central"><span class="figura"><strong>Tabela 3</strong>.</span> Grandezas físicas derivadas</h3>
+        
+        <!-- Bloco de Figura (sem borda e fundo) -->
+        <section class="bloco-figura-simples tema-verde">
+            <!-- Imagem -->
+            <div class="figura-container">
+                <img class="zoomable" src="https://res.cloudinary.com/di4ria1pf/image/upload/v1759773389/tabela_3_x7onoa.png"
+                    alt="">
+            </div>
+        
+            <!-- Fonte abaixo da imagem -->
+            <p class="fonte-imagem">
+                <strong><i>Fonte</strong>: Junior (b), s.d.</i>
+            </p>
+        
+            <!-- Descrição com largura maior -->
+            <p class="descricao-figura-larga">
+                <strong>Descrição da tabela:</strong>
+                A tabela apresenta sete grandezas físicas derivadas em três colunas: grandeza física, unidade no
+                Sistema Internacional e símbolo da unidade, todos apresentados em forma textual, escritos por extenso. A área é expressa
+                em metro quadrado. O volume é expresso em metro cúbico. A densidade tem como unidade o quilograma por metro cúbico.
+                A força é medida em Newton, unidade equivalente a quilograma multiplicado por metro e dividido por segundo ao quadrado.
+                A velocidade é expressa em metro por segundo. A aceleração é expressa em metro por segundo ao quadrado. A pressão é
+                medida em Pascal, unidade equivalente a quilograma dividido por metro e por segundo ao quadrado.
+            </p>
+        </section>
+        <br>
+        <p>
+            A densidade é uma grandeza física derivada e escalar que mensura a quantidade de massa concentração
+            de certa substância ou material que cabe em uma unidade de volume (Alonso, 2015). Para obter o valor
+            da densidade de certo material, calculamos a razão entre a massa do material e o volume ocupado pelo
+            material, como mostra a fórmula abaixo:
+        </p>
+        <!-- Fórmula centralizada -->
+        <p style="text-align: center; font-size: 18px; margin-top: 20px;">
+            \[
+            \rho = \frac{m}{V}
+            \]
+        </p>
+        <!-- Explicação da fórmula -->
+        <p>
+            Onde a letra \( \rho \) (rô) indica a densidade, \( m \) representa a massa e \( V \) o volume.
+        </p>
+
+        <p>
+            A pressão é uma grandeza física derivada e escalar que mensura a distribuição da ação de uma força
+            sobre a área de uma superfície, e o seu valor pode ser calculado pela expressão (Alonso, 2015):
+        </p>
+
+        <!-- Fórmula centralizada -->
+        <p style="text-align: center; font-size: 18px; margin-top: 20px;">
+            \[
+            P = \frac{F}{A}
+            \]
+        </p>
+
+    <!-- Explicação da fórmula -->
+    <p>
+        Onde \( P \) indica o valor da pressão, \( F \) é o modulo da força e \( A \) é o valor da área da superfície.
+    </p>
+    <p>
+        Assista ao vídeo a seguir para entender melhor como são formadas as grandezas derivadas.
+    </p>
+    <br>
+    <div class="video-play-wrapper">
+        <div class="video-play-btn" data-video=""
+            onclick="openVideoModal(this)">
+            <i class='bx bx-play'></i>
+        </div>
+        <div class="video-play-text">Clique para assistir</div>
+    </div>
+    
+    </div>
+    <!-- Modal com o vídeo -->
+    <div id="videoModal" class="video-modal" onclick="closeVideoModal()">
+        <div class="video-content" onclick="event.stopPropagation()">
+            <i class="bx bxs-x-circle close-btn" onclick="closeVideoModal()"></i>
+            <iframe id="videoIframe" width="800" height="450" src="" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+    </section>
+    <section class="secao2" id="secao4">
+        <div class="faixa-verde">
+            <h1 class="titulo-secao">
+                4. RESOLUÇÃO DE PROBLEMAS
+            </h1>
+        </div>
+        <p>
+            Para resolver um problema, leia o enunciado na íntegra, com concentração, e anote os pontos importantes
+            para então resolvê-los:
+        </p>
+        <br>
+        <div class="quadro-problema">
+            <div class="topo">
+                <h3>1. Problema</h3>
+                <p>
+                    Em um laboratório encontramos dois recipientes completamente cheios, o primeiro com uma substância
+                    A com massa igual a 400 gramas e o segundo com uma substância B com massa igual a 600 gramas.<br>
+                    Sabendo que o primeiro recipiente (que contém a substância A) apresenta volume igual a 400 <i>cm</i>³ e que
+                    o segundo recipiente (que contém a substância B) apresenta volume igual a 600 <i>cm</i>³, qual substância
+                    tem maior densidade?
+                </p>
+            </div>
+            <div class="resolucao">
+                <h3>Resolução:</h3>
+                <p>
+                    Para resolver esse problema, aplicamos diretamente a fórmula da densidade \( \rho = \frac{m}{V} \) para cada uma das
+                    substâncias.
+                </p>
+                <br>
+                <h4>Densidade da substância A:</h4>
+                <p style="text-align: center;">
+                    \( m_A = 400\ \text{g} \)<br><br>
+                    \( V_A = 400\ \text{cm}^3 \)<br><br>
+                    \( \rho_A = \frac{400\ \text{g}}{400\ \text{cm}^3} = 1\ \frac{\text{g}}{\text{cm}^3} \)
+                </p>
+                <br>
+                <p>A substância A possui a possui densidade igual a 1 grama por centímetro cúbido, indicando que cada 1
+                centímetro cúbico apresenta 1 grama de massa.</p>
+                <br>
+                <h4>Densidade da substância B:</h4>
+                <p style="text-align:center;">
+                    \[
+                    m_B = 600\ \text{g}
+                    \]
+                    \[
+                    V_B = 600\ \text{cm}^3
+                    \]
+                    \[
+                    \rho_B = \frac{600}{600}\frac{\text{g}}{\text{cm}^3} \ = 1\ \frac{\text{g}}{\text{cm}^3} \
+                    \]
+                </p>
+                <br>
+                <p>Assim como na substância A, cada centímetro cúbico da substância B também contém 1 grama de massa.
+                Portanto, as densidades são idênticas.</p>
+        
+                <p><strong>Resposta:</strong> 
+                    As densidades das substâncias A e B são iguais. Observe que não é possível chegar a uma
+                    conclusão verificando separadamente as massas e os volumes, pois a densidade depende da razão entre
+                    esses dois valores.
+                </p>
+            </div>
+        </div>
+       
+        <div class="quadro-problema">
+            <div class="topo">
+                <h3>2. Problema</h3>
+                <p>
+                    Considerando que uma coluna apresenta peso (força) de módulo igual a \(200\,000\ \mathrm{N}\)
+                    e a área da base da coluna apresenta valor igual a \(4\ \mathrm{m}^2\), qual o valor da pressão exercida pelo peso da
+                    coluna na sua base?
+                </p>
+            </div>
+            <div class="resolucao">
+                <h3>Resolução:</h3>
+                <p>
+                    Para calcular a pressão exercida por um corpo sobre uma superfície, usamos a fórmula: \[P = \frac{F}{A}\]
+                    ou seja, dividimos a força aplicada pela área sobre a qual ela atua.
+                </p>
+                <br>
+                <h4>Dados do problema:</h4>
+                <p style="text-align:center;">
+                    Força peso: \(\ F_p = 20\,000\ \mathrm{N}\)
+                    <br><br>
+                    Área da base: \(\ A_b = 4\ \mathrm{m}^2\)
+                    <br><br>
+                    Aplicando os valores na fórmula:<br><br> \(\ P = \frac{20\,000}{4}\ \mathrm{\frac{N}{m^2}} = 5\,000\
+                    \mathrm{\frac{N}{m^2}}\)
+                </p>
+                <br>
+                <p>
+                    Isso significa que cada metro quadrado da base da coluna suporta uma pressão de 5000 Newtons. Esta
+                    relação mostra como a força está distribuída sobre a superfície.
+                </p>
+                <br>
+                
+        
+                <p><strong>Resposta:</strong>
+                    A pressão exercida é igual a \(5\,000\ \mathrm{N/m^2}\) ou \(5\,000\ \mathrm{Pa}\) (Pascal).
+                    
+                    O Pascal (\(\mathrm{Pa}\)) é a unidade padrão de pressão no Sistema Internacional (SI),
+                    equivalente a 1 Newton por metro quadrado.
+                    
+                    Portanto, \(5\,000\ \mathrm{N/m^2} = 5\,000\ \mathrm{Pa}\)
+                </p>
+            </div>
+        </div>
+
+        <div class="quadro-problema">
+            <div class="topo">
+                <h3>3. Problema</h3>
+                <p>
+                    Para medir a massa de dois materiais A e B foram utilizadas duas balanças de precisão. O material A
+                    foi colocado em uma balança que verifica a massa na unidade do Sistema Internacional Quilograma (kg) e
+                    apresentou valor numérico de 1,5. O material B, por sua vez, foi verificado em uma balança cuja unidade
+                    de medida está em libras (lb) e apresentou valor numérico igual a 4. Compare a massa do material A e do
+                    material B e verifique se é possível determinar qual deles tem maior massa.
+                </p>
+            </div>
+            <div class="resolucao">
+                <h3>Resolução:</h3>
+                <p style="text-align:center;">
+                    <strong>Material A</strong>: \(m = 1{,}5\ \mathrm{kg}\)
+                    <br>
+                    <strong>Material B</strong>: \(m = 4\ \mathrm{lb}\)
+                </p> 
+                <br>
+                
+                <p>
+                    Ao analisar os dados apresentados, observamos que as massas foram medidas em unidades diferentes:
+                    o material A foi medido em quilogramas (unidade oficial do Sistema Internacional de Unidades SI),
+                    enquanto o material B foi medido em libras, uma unidade do sistema imperial, comumente usada em
+                    países como os Estados Unidos.
+                </p>
+                <p>
+                    Como as unidades não são equivalentes, não é possível fazer uma comparação direta dos valores
+                    numéricos apresentados. Dizer que 4 é maior que 1,5 só faz sentido se os valores estiverem na mesma
+                    unidade, o que não é o caso.
+                </p>
+                <p>
+                    Para que a comparação seja válida, é necessário converter uma das medidas para a unidade da outra.
+                    Em breve, estudaremos como fazer a conversão de uma unidade para outra.
+                </p>
+                <br>
+        
+        
+                <p><strong>Resposta:</strong>
+                    Da forma como foi exposto, inicialmente, não é possível comparar as massas dos materiais A
+                    e B, pois estão expressas em unidades diferentes. Este exercício destaca a importância de trabalhar com
+                    sistemas de unidades padronizados para garantir a comparabilidade dos dados em contextos científicos
+                    e técnicos.
+                </p>
+            </div>
+        </div>
+
+        <div class="quadro-problema">
+            <div class="topo">
+                <h3>4. Problema</h3>
+                <p>
+                    Ao serem questionados sobre a diferença entre grandezas escalares e vetoriais, dois estudantes
+                    apresentaram as seguintes respostas:
+                </p>
+                <br><br>
+                <p>
+                    <i><strong>Estudante A:</strong></i> As grandezas escalares possuem apenas valores numéricos e uma unidade associada. Já
+                    as vetoriais têm, além do valor numérico (módulo), direção e sentido. Força e aceleração são exemplos
+                    de grandezas vetoriais. Massa e peso são exemplos de grandezas escalares.
+                </p>
+                
+                <p>
+                    <i><strong>Estudante B:</strong></i> As grandezas vetoriais contam com duas características: módulo e direção. As grandezas
+                    escalares possuem apenas valor numérico e uma unidade associada. Força e velocidade são exemplos
+                    de vetoriais. E massa e tempo são escalares.
+                </p>
+                <br><br>
+                <p><Strong>Enunciado</Strong>:</p>
+                <p>
+                    A partir das respostas dos estudantes, marque a alternativa correta:
+                </p>
+                <br><br>
+                <p>a) O estudante A e o B estão corretos.</p>
+                <p>b) Somente o estudante A está correto.</p>
+                <p>c) Somente o estudante B está correto.</p>
+                <p>d) O estudante A errou as definições e acertou os exemplos, e o estudante B errou os exemplos e acertou
+                as definições.</p>
+                <p>e) O estudante A acertou as definições e errou ao dar exemplos, e o estudante B acertou os exemplos e
+                errou as definições.</p>
+            </div>
+            <div class="resolucao">
+                <h3>Resolução:</h3>
+                <p>
+                    Vamos analisar cada parte das respostas com atenção.
+                </p>
+                <br>
+                <p>
+                    <strong>Estudante A:</strong>
+                </p>
+                <p>
+                    Definições: corretas. De fato, grandezas escalares têm apenas valor numérico e unidade. Já as vetoriais
+                    possuem módulo, direção e sentido.
+                </p>
+                <p>
+                    Exemplos: há um erro. A massa realmente é uma grandeza escalar, mas o peso não é escalar, e sim
+                    vetorial, pois depende da força gravitacional que sempre aponta para o centro da Terra.
+                </p>
+                <br>
+                <p>
+                    <strong>Estudante B:</strong>
+                </p>
+                <p>
+                    Definições: incorretas. O estudante afirma que grandezas vetoriais têm apenas módulo e direção, mas
+                    falta mencionar o sentido e a unidade, que são essenciais para caracterizar uma grandeza vetorial.
+                </p>
+                <p>
+                    Exemplos: corretos. Força e velocidade são vetoriais, e massa e tempo são escalares.
+                </p>
+                <br>
+                <p><strong>Resposta:</strong>
+                    Letra e. O estudante A acertou as definições e errou ao dar exemplos, e o estudante B acertou
+                    os exemplos e errou as definições. Esse exercício mostra como é importante compreender não apenas
+                    os conceitos teóricos, mas também saber aplicá-los corretamente em exemplos práticos, reconhecendo
+                    os elementos que caracterizam cada tipo de grandeza física.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- Seção Conclusão -->
+    <section id="conclusao" class="conclusao">
+        <!-- Conteúdo -->
+        <div class="conteudo-conclusao">
+            <div class="caixa-texto">
+                <h1 class="titulo-conclusao">CONCLUSÃO</h1>
+                <p>
+                Nesta Unidade de Estudo, abordamos a Física como ciência, o conceito de Grandezas Físicas, sua
+                classificação entre grandezas escalares e vetoriais e a padronização das unidades pelo Sistema
+                Internacional de Unidades. Também analisamos algumas situações em que as Grandezas Físicas estão
+                associadas e a importância de adotar uma mesma unidade de medida para comparar as grandezas.
+                </p>
+                
+            </div>
+        </div>
+        <div id="download" class="download-section">
+            <a href="https://drive.google.com/uc?export=download&id=179DIrxA8vSMdrhJIkGa8fFPhbCZXvBcQ" class="download-btn">
+                Baixar PDF <i class="fas fa-download"></i> <!-- Ícone de download -->
+            </a>
+        </div>
+    </section>
+    <!-- Seção Referências-->
+    <section id="referencias" class="referencias">
+        <!-- Conteúdo -->
+        <div class="conteudo-referencias">
+            <div class="caixa-texto">
+                <h1 class="titulo-referencias">REFERÊNCIAS</h1>
+                <p>ALONSO, Marcelo; FINN, Edward J. <strong>Física</strong>: um Curso Universitário. 2. ed. São Paulo: Editora Blucher,
+                2015. E-book. p.74. ISBN 9788521208327. Disponível na Minha Biblioteca. Acesso em: 17 ago. 2025.</p>
+                <p>
+                    ANJOS, T. A. Grandezas Físicas. <strong>Mundo Educação</strong>, [s.d.]. Disponível em: https://mundoeducacao.uol.
+                    com.br/fisica/grandezas-fisicas.htm. Acesso em: 17 ago. 2025.
+                </p>
+                <p>
+                    HALLIDAY, David; RESNICK, Robert; KRANE, Kenneth S. <strong>Física</strong>. v.1. 5. ed. Rio de Janeiro: LTC, 2003.
+                    E-book. p.15. ISBN 978-85-216-1945-1. Disponível na Minha Biblioteca. Acesso em: 17 ago. 2025.
+                </p>
+                <p>
+                    HELERBROCK, R. Sistema Internacional de Unidades. <strong>Brasil Escola</strong>, [s.d.]. Disponível em: https://
+                    brasilescola.uol.com.br/fisica/sistema-internacional-unidades-si.htm. Acesso em: 17 ago. 2025.
+                </p>
+                <p>
+                    JÚNIOR, J. S. S. O que é grandeza?. <strong>Brasil Escola</strong>, [s.d.]a. Disponível em: https://brasilescola.uol.com.
+                    br/o-que-e/fisica/o-que-e-grandeza.htm. Acesso em: 17 ago. 2025.
+                </p>
+                <p>
+                    JÚNIOR, J. S. S. Sistema Internacional de Unidades. <strong>Mundo Educação</strong>, [s.d.]b. Disponível em: https://
+                    mundoeducacao.uol.com.br/fisica/sistema-internacional-unidades.htm. Acesso em: 17 ago. 2025.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- Seção com os créditos e ficha técnica -->
+    <section class="ficha-tecnica">
+        <p>CASA NOSSA SENHORA DA PAZ – AÇÃO SOCIAL FRANCISCANA, PROVÍNCIA FRANCISCANA DA <br>
+            IMACULADA CONCEIÇÃO DO BRASIL – ORDEM DOS FRADES MENORES</p>
+        <br>
+        <p><strong>GESTOR DO CENTRO DE INOVAÇÃO E SOLUÇÕES EDUCACIONAIS - CISE</strong>
+            Franklin Portela Correia</p>
+    
+        <p><strong>COORDENADORA DO PROGRAMA DE ATUALIZAÇÃO</strong>
+            Flávia Cristina Franco de Lima Rosa</p>
+    
+        <p><strong>SUPERVISORA EDUCACIONAL</strong>
+            Juliane Cristine Batista</p>
+    
+        <p><strong>DESIGNER INSTRUCIONAL</strong>
+            Ana Angelica Miranda Ramos</p>
+    
+        <p><strong>PROJETO GRÁFICO</strong>
+            Andréa Calegari<br>
+            Lucas Ichimaru Testa</p>
+    
+        <p><strong>DIAGRAMADORES</strong>
+            Andréa Calegari<br>
+            Lucas Ichimaru Testa</p>
+    
+        <p><strong>DESENVOLVEDOR</strong>
+            Pedro Vinicius Pires de Oliveira Dias</p>
+    
+        <p><strong>PRODUTOR AUDIOVISUAL</strong>
+            Cassio Martins de Carvalho</p>
+    
+        <p><strong>EDIÇÃO DE VÍDEOS</strong>
+            Rafael da Silva Oliveira<br>
+            Hugo Henrique Ferreira da Silva</p>
+    
+        <br><br>
+        <p><span class="paragraforeduzido">
+                © 2026 Universidade São Francisco<br>
+                Avenida São Francisco de Assis, 218<br>
+                CEP 12916-900 – Bragança Paulista/SP
+        </p></span>
+    </section>
+    <footer class="footer">
+        <p>Copyright © de Universidade São Francisco</p>
+        <hr class="footer-divider">
+        <span class="fonte-menor">Todos os direitos reservados. Este ebook ou
+            qualquer parte dele não pode ser reproduzido ou usado em quaisquer formas (eletrônico,
+            gravação, fotocópia, distribuição pela Internet ou outros) sem autorização
+            expressa, por escrito, da <strong>Universidade São Francisco.</strong></span>
+    </footer>
+
+    <script>
+         // Navbar
+            document.querySelector('.menu-toggle').addEventListener('click', () => {
+                const menu = document.querySelector('.navbar ul');
+                const icons = document.querySelectorAll('.menu-toggle i'); // Seleciona ambos os ícones
+
+                menu.classList.toggle('show'); // Alterna a visibilidade do menu
+
+                // Alterna entre o ícone de abrir (menu) e o ícone de fechar (x)
+                icons[0].style.display = icons[0].style.display === 'none' ? 'block' : 'none'; // Mostra ou esconde o ícone de menu
+                icons[1].style.display = icons[1].style.display === 'none' ? 'block' : 'none'; // Mostra ou esconde o ícone de fechar
+            });
+            // Fechar o menu ao clicar em um link
+            const links = document.querySelectorAll('.navbar ul li a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    const menu = document.querySelector('.navbar ul');
+                    const icons = document.querySelectorAll('.menu-toggle i');
+
+                    // Fecha o menu ao clicar no link
+                    menu.classList.remove('show');
+                    icons[0].style.display = 'block'; // Exibe o ícone de menu
+                    icons[1].style.display = 'none'; // Esconde o ícone de fechar
+                });
+            });
+            // Captura o elemento navbar
+            const navbar = document.querySelector('.navbar');
+
+            // Função que altera a opacidade da navbar
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) { // Quando o scroll for maior que 50px
+                    navbar.style.backgroundColor = 'rgba(159, 67, 190, 0.8)'; // Opacidade 80%
+                } else {
+                    navbar.style.backgroundColor = '#9F43BE'; // Cor original sem transparência
+                }
+            });
+
+
+            // Cria o container lightbox
+                const lightbox = document.createElement("div");
+                lightbox.classList.add("lightbox");
+                document.body.appendChild(lightbox);
+
+                let scale = 1; // nível de zoom
+                let isDragging = false;
+                let startX, startY, translateX = 0, translateY = 0;
+
+                document.querySelectorAll(".zoomable").forEach(img => {
+                    img.addEventListener("click", () => {
+                        const imgClone = document.createElement("img");
+                        imgClone.src = img.src;
+                        imgClone.alt = img.alt;
+                        imgClone.style.objectFit = "contain"; // garante que abre ajustada
+                        imgClone.style.maxWidth = "100%";
+                        imgClone.style.maxHeight = "100%";
+
+                        lightbox.innerHTML = "";
+                        lightbox.appendChild(imgClone);
+                        lightbox.style.display = "flex";
+                        scale = 1;
+                        translateX = translateY = 0;
+                        updateTransform(imgClone);
+
+                        // Mensagem de dica
+                        const hint = document.createElement("div");
+                        hint.classList.add("lightbox-hint");
+                        hint.innerText = "Use a roda do mouse para dar zoom e arraste para mover";
+                        lightbox.appendChild(hint);
+
+                        // Remove a dica após 4s
+                        setTimeout(() => {
+                            if (hint && hint.parentNode) {
+                                hint.remove();
+                            }
+                        }, 4000);
+
+                        // Zoom com scroll
+                        imgClone.addEventListener("wheel", e => {
+                            e.preventDefault();
+                            scale += e.deltaY * -0.001;
+                            scale = Math.min(Math.max(1, scale), 5); // limite de zoom
+                            updateTransform(imgClone);
+                        });
+
+                        // Arrastar imagem
+                        imgClone.addEventListener("mousedown", e => {
+                            isDragging = true;
+                            startX = e.clientX - translateX;
+                            startY = e.clientY - translateY;
+                            lightbox.style.cursor = "grabbing";
+                        });
+
+                        window.addEventListener("mousemove", e => {
+                            if (!isDragging) return;
+                            translateX = e.clientX - startX;
+                            translateY = e.clientY - startY;
+                            updateTransform(imgClone);
+                        });
+
+                        window.addEventListener("mouseup", () => {
+                            isDragging = false;
+                            lightbox.style.cursor = "grab";
+                        });
+                    });
+                });
+
+                // Fecha clicando fora da imagem
+                lightbox.addEventListener("click", e => {
+                    if (e.target === lightbox) {
+                        lightbox.style.display = "none";
+                    }
+                });
+
+                // Função para aplicar zoom + movimento
+                function updateTransform(img) {
+                    img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+                }
+        document.querySelectorAll('.slider-texto-container').forEach(initSliderTexto);
+
+            function initSliderTexto(container) {
+                const slides = container.querySelectorAll('.slide-texto');
+                const indicatorsContainer = container.querySelector('.slider-texto-indicadores');
+
+                indicatorsContainer.innerHTML = ''; // Limpa indicadores anteriores
+
+                // Cria os dots dinamicamente
+                slides.forEach((_, index) => {
+                    const dot = document.createElement('span');
+                    dot.classList.add('dot-texto');
+                    dot.onclick = () => mostrarSlide(index);
+                    indicatorsContainer.appendChild(dot);
+                });
+
+                const dots = container.querySelectorAll('.dot-texto');
+                let currentIndex = 0;
+
+                function mostrarSlide(index) {
+                    slides.forEach(slide => slide.classList.remove('ativo'));
+                    dots.forEach(dot => dot.classList.remove('ativo'));
+
+                    currentIndex = (index + slides.length) % slides.length;
+
+                    slides[currentIndex].classList.add('ativo');
+                    dots[currentIndex].classList.add('ativo');
+                }
+
+                // Armazena a função no container para chamadas externas
+                container.mostrarSlideTexto = mostrarSlide;
+                container.getCurrentIndex = () => currentIndex;
+                mostrarSlide(0);
+            }
+
+            // Chamado pelos botões de seta
+            function mudarSlideTexto(button, direcao) {
+                const container = button.closest('.slider-texto-container');
+                const currentIndex = container.getCurrentIndex();
+                container.mostrarSlideTexto(currentIndex + direcao);
+            }
+
+            // Chamado pelos dots (não necessário, mas deixado por compatibilidade)
+            function irParaSlideTexto(dot, index) {
+                const container = dot.closest('.slider-texto-container');
+                container.mostrarSlideTexto(index);
+            }
+
+        document.querySelectorAll('.acordeon-header, .acordeon-headerb, .acordeon-headerc, .acordeon-headerd').forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const isVisible = content.style.display === 'block';
+                    content.style.display = isVisible ? 'none' : 'block';
+                    const icon = header.querySelector('.acordeon-icon');
+                    if (icon) {
+                        icon.classList.toggle('bx-chevron-up', !isVisible);
+                        icon.classList.toggle('bx-chevron-down', isVisible);
+                    }
+                });
+            });
+
+            // Função para abrir o modal com o vídeo
+                function openVideoModal(element) {
+                    var videoModal = document.getElementById('videoModal');
+                    var iframe = document.getElementById('videoIframe');
+
+                    // Obtém o link do vídeo do atributo 'data-video' do ícone de play clicado
+                    var videoLink = element.getAttribute("data-video");
+
+                    // Define o src do iframe com o link do vídeo
+                    iframe.src = videoLink;
+
+                    // Exibe o modal
+                    videoModal.style.display = "flex";
+                }
+
+                // Função para fechar o modal
+                function closeVideoModal() {
+                    var videoModal = document.getElementById('videoModal');
+                    var iframe = document.getElementById('videoIframe');
+
+                    // Limpa o vídeo (remove a URL para evitar que o vídeo continue tocando)
+                    iframe.src = "";
+                    videoModal.style.display = "none";  // Fecha o modal
+                }
+
+                // Impede o fechamento do modal quando o clique for dentro do modal de vídeo
+                document.getElementById('videoModal').addEventListener('click', function (event) {
+                    // Apenas fecha o modal se o clique for fora da área de conteúdo (ou seja, na área preta)
+                    if (event.target === this) {
+                        closeVideoModal();
+                    }
+                });
+    </script>
+</body>
+</html>
